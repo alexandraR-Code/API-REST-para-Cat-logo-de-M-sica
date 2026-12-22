@@ -1,5 +1,8 @@
 # Dependencias
 node_modules/
+.agentes
+.claude
+.windsurf
 
 # Salida de compilación de TypeScript
 dist/
