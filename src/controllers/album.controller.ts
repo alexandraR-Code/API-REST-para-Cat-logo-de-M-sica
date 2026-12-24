@@ -1,6 +1,6 @@
 import { type Request, type Response } from "express";
-import {prisma} from "../database/prisma.js"
-import type { exportArrayBuffer } from "node:ffi";
+import  prisma  from "../database/prisma.js"
+import { Prisma } from "../generated/prisma/client.js";
 
 export const getAlbumes = async (req: Request, res: Response)=>{
     try {
@@ -10,6 +10,24 @@ export const getAlbumes = async (req: Request, res: Response)=>{
         console.error(error);
         res.status(500).json({error: "Error al consultar los albumes"});
     }
+}
+
+export const getAlbumById = async(req: Request, res: Response)=>{
+    const {id} = req.params;
+    try {
+        const album = await prisma.album.findUnique({
+            where: {id: Number(id)}
+        })
+        if(!album){
+            return res.status(404).json({error: "No existe la album con este Id "})
+        }
+        res.json(album);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({error: "Error al consulatar la album por Id"})  
+    }
+
+
 }
 
 export const createAlbumes = async(req: Request, res: Response)=>{
